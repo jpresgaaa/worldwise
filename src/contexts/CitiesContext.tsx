@@ -7,7 +7,7 @@ import {
 } from "react";
 import { CitiesContextType, CityType } from "../types/AppTypes";
 
-const BASE_URL: string = "http://localhost:9000";
+const BASE_URL: string = "http://localhost:8000";
 const CitiesContext = createContext<CitiesContextType | undefined>(undefined);
 
 function CitiesProvider({ children }: { children: ReactNode }) {
