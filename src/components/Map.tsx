@@ -1,4 +1,4 @@
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import styles from "./Map.module.css";
 import {
   MapContainer,
@@ -8,29 +8,47 @@ import {
   useMap,
   useMapEvents,
 } from "react-leaflet";
+import Button from "./Button";
 import { useEffect, useState } from "react";
-import { latLng, type LatLngExpression } from "leaflet";
+import { type LatLngExpression } from "leaflet";
 import { useCities } from "../contexts/CitiesContext";
+import { useGeolocation } from "../hooks/useGeolocation";
+import { useUrlPosition } from "../hooks/useUrlPosition";
 
 function Map() {
   // const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
   const [mapPosition, setMapPosition] = useState<LatLngExpression>([40, 0]);
+  const { lat, lng } = useUrlPosition();
   const { cities } = useCities();
-
-  const mapLat: number | null = Number(searchParams.get("lat"));
-  const mapLng: number | null = Number(searchParams.get("lng"));
+  const {
+    isLoading: isLoadingPosition,
+    position: geoLocationPosition,
+    getPosition,
+  } = useGeolocation();
 
   // Use lat/lng from URL params if available
 
   useEffect(() => {
-    if (mapLat && mapLng) setMapPosition([mapLat, mapLng]);
-  }, [mapLat, mapLng]);
+    if (lat && lng) setMapPosition([lat, lng]);
+  }, [lat, lng]);
+
+  useEffect(() => {
+    if (geoLocationPosition)
+      setMapPosition([
+        Number(geoLocationPosition.lat),
+        Number(geoLocationPosition.lng),
+      ]);
+  }, [geoLocationPosition]);
 
   return (
     <div className={styles.mapContainer}>
+      {!geoLocationPosition && (
+        <Button type="position" onClick={getPosition}>
+          {isLoadingPosition ? "Loading..." : "Use your position"}
+        </Button>
+      )}
       <MapContainer
-        center={[mapLat, mapLng]}
+        center={[lat, lng]}
         zoom={6}
         scrollWheelZoom={true}
         className={styles.map}

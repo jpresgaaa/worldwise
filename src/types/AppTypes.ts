@@ -55,3 +55,8 @@ export interface CitiesContextType {
   currentCity: CityType;
   getCity: (id: number) => Promise<void>;
 }
+
+export interface PositionType {
+  lat: number;
+  lng: number;
+}
