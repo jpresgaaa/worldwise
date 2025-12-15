@@ -3,7 +3,7 @@ import { CityItemProps } from "../types/AppTypes";
 import styles from "./CityItem.module.css";
 import { useCities } from "../contexts/CitiesContext";
 
-const formatDate = (date: any) =>
+export const formatDate = (date: any) =>
   new Intl.DateTimeFormat("en", {
     day: "numeric",
     month: "long",
