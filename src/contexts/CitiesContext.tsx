@@ -30,7 +30,7 @@ function CitiesProvider({ children }: { children: ReactNode }) {
     }
 
     fetchCities();
-  }, []);
+  }, [setCities, setIsLoading]);
 
   async function getCity(id: number) {
     setIsLoading(true);
@@ -45,8 +45,31 @@ function CitiesProvider({ children }: { children: ReactNode }) {
     }
   }
 
+  async function createCity(newCity: CityType) {
+    setIsLoading(true);
+    try {
+      const res = await fetch(`${BASE_URL}/cities`, {
+        method: "POST",
+        body: JSON.stringify(newCity),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      const data = await res.json();
+      setCities((cities) => [...cities, data]);
+
+      console.log(data);
+    } catch {
+      alert("there was an error loading the data...");
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
   return (
-    <CitiesContext.Provider value={{ cities, isLoading, currentCity, getCity }}>
+    <CitiesContext.Provider
+      value={{ cities, isLoading, currentCity, getCity, createCity }}
+    >
       {children}
     </CitiesContext.Provider>
   );

@@ -45,7 +45,7 @@ export interface CountryItemProps {
 
 export interface ButtonProps {
   children: React.ReactNode;
-  onClick: () => void;
+  onClick?: () => void;
   type: string;
 }
 
@@ -54,6 +54,7 @@ export interface CitiesContextType {
   isLoading: boolean;
   currentCity: CityType;
   getCity: (id: number) => Promise<void>;
+  createCity: (newCity: CityType) => Promise<void>;
 }
 
 export interface PositionType {

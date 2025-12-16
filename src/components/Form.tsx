@@ -10,22 +10,27 @@ import { useUrlPosition } from "../hooks/useUrlPosition";
 import { formatDate } from "./CityItem";
 import Message from "./Message";
 import Spinner from "./Spinner";
+import DatePicker from "react-datepicker";
+import { CityType } from "../types/AppTypes";
+import { useCities } from "../contexts/CitiesContext";
 
 export function convertToEmoji(countryCode: string) {
   const codePoints = countryCode
     .toUpperCase()
     .split("")
-    .map((char, index) => 127397 + char.charCodeAt());
+    .map((char) => 127397 + char.charCodeAt(0));
+
   return String.fromCodePoint(...codePoints);
 }
 
 function Form() {
+  const { createCity } = useCities();
   const { lat, lng } = useUrlPosition();
   const navigate = useNavigate();
-  const [cityName, setCityName] = useState("");
-  const [country, setCountry] = useState("");
-  const [date, setDate] = useState(new Date());
-  const [notes, setNotes] = useState("");
+  const [cityName, setCityName] = useState<string>("");
+  const [country, setCountry] = useState<string>("");
+  const [date, setDate] = useState<Date>(new Date());
+  const [notes, setNotes] = useState<string>("");
 
   const [emoji, setEmoji] = useState<string>("");
 
@@ -36,6 +41,7 @@ function Form() {
   useEffect(() => {
     async function fetchCityData() {
       try {
+        setNotes("");
         setIsloadingGeocoding(true);
         setGeocodingError("");
         const res = await fetch(`${BASE_URL}?latitude=${lat}&longitude=${lng}`);
@@ -48,8 +54,7 @@ function Form() {
         setCityName(data.city || data.locality || "");
         setCountry(data.countryName);
         setEmoji(convertToEmoji(data.countryCode));
-        console.log(emoji);
-      } catch (err) {
+      } catch (err: any) {
         setGeocodingError(err.message);
       } finally {
         setIsloadingGeocoding(false);
@@ -59,12 +64,34 @@ function Form() {
     fetchCityData();
   }, [lat, lng]);
 
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    if (!cityName || !date) return;
+
+    const newCity: CityType = {
+      cityName,
+      country,
+      emoji,
+      date: date.toString(),
+      notes,
+      position: { lat, lng },
+      id: Date.now(),
+    };
+
+    createCity(newCity);
+    navigate("/app/cities");
+  }
+
   if (isLoadingGeocoding) return <Spinner />;
+
+  if (!lat && !lng)
+    return <Message message="Start by clicking somewhere on the map" />;
 
   if (geocodingError) return <Message message={geocodingError} />;
 
   return (
-    <form className={styles.form}>
+    <form className={styles.form} onSubmit={handleSubmit}>
       <div className={styles.row}>
         <label htmlFor="cityName">City name</label>
         <input
@@ -77,10 +104,16 @@ function Form() {
 
       <div className={styles.row}>
         <label htmlFor="date">When did you go to {cityName}?</label>
-        <input
+        {/* <input
           id="date"
           onChange={(e) => setDate(e.target.value)}
           value={date}
+        /> */}
+        <DatePicker
+          id="date"
+          selected={date}
+          onChange={(date) => date && setDate(date)}
+          dateFormat={"dd/MM/yyyy"}
         />
       </div>
 
@@ -94,9 +127,8 @@ function Form() {
       </div>
 
       <div className={styles.buttons}>
-        <Button onClick={() => {}} type="primary">
-          Add
-        </Button>
+        <Button type="primary">Add</Button>
+        {/* <button>Add</button> */}
         <BackButton />
       </div>
     </form>
