@@ -16,7 +16,7 @@ function CityList() {
   return (
     <ul className={styles.cityList}>
       {cities.map((city: CityType) => (
-        <CityItem city={city} key={city.id.toLocaleString()} />
+        <CityItem city={city} key={city.id?.toLocaleString()} />
       ))}
     </ul>
   );

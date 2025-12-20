@@ -4,10 +4,7 @@ import { ButtonProps } from "../types/AppTypes";
 function Button({ children, onClick, type }: ButtonProps) {
   return (
     <button
-      onClick={() => {
-        // e.preventDefault();
-        if (onClick) onClick();
-      }}
+      onClick={(e) => onClick && onClick(e)}
       className={`${styles.btn} ${styles[type]}`}
     >
       {children}

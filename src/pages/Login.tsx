@@ -1,11 +1,20 @@
 import { useState } from "react";
 import styles from "./Login.module.css";
 import PageNav from "../components/PageNav";
+import { useAuth } from "../contexts/FakeAuthContext";
+import Button from "../components/Button";
 
 export default function Login() {
   // PRE-FILL FOR DEV PURPOSES
-  const [email, setEmail] = useState("jack@example.com");
-  const [password, setPassword] = useState("qwerty");
+  const { login } = useAuth();
+  const [email, setEmail] = useState("jpresgaaa@gmail.com");
+  const [password, setPassword] = useState("napartak");
+
+  function handleClick(e: React.MouseEvent<HTMLButtonElement>) {
+    e.preventDefault();
+    if (!email && !password) return;
+    login(email, password);
+  }
 
   return (
     <main className={styles.login}>
@@ -32,7 +41,10 @@ export default function Login() {
         </div>
 
         <div>
-          <button>Login</button>
+          {/* <button onClick={(e) => handleClick(e)}>Login</button> */}
+          <Button type="primary" onClick={(e) => handleClick(e)}>
+            Login
+          </Button>
         </div>
       </form>
     </main>

@@ -24,7 +24,7 @@ export function convertToEmoji(countryCode: string) {
 }
 
 function Form() {
-  const { createCity } = useCities();
+  const { createCity, isLoading } = useCities();
   const { lat, lng } = useUrlPosition();
   const navigate = useNavigate();
   const [cityName, setCityName] = useState<string>("");
@@ -64,7 +64,7 @@ function Form() {
     fetchCityData();
   }, [lat, lng]);
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (!cityName || !date) return;
@@ -76,11 +76,12 @@ function Form() {
       date: date.toString(),
       notes,
       position: { lat, lng },
-      id: Date.now(),
+      id: Date.now().toString(),
     };
 
     createCity(newCity);
-    navigate("/app/cities");
+
+    await navigate("/app/cities");
   }
 
   if (isLoadingGeocoding) return <Spinner />;
@@ -91,7 +92,10 @@ function Form() {
   if (geocodingError) return <Message message={geocodingError} />;
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
+    <form
+      className={`${styles.form} ${isLoading ? styles.loading : ""}`}
+      onSubmit={handleSubmit}
+    >
       <div className={styles.row}>
         <label htmlFor="cityName">City name</label>
         <input
