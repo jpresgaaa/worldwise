@@ -37,39 +37,39 @@
       }
     },
     {
-      "id": "1766213898967",
-      "cityName": "El Abiodh Sidi Cheikh",
-      "country": "Algeria",
-      "emoji": "🇩🇿",
-      "date": "Sat Dec 20 2025 14:58:17 GMT+0800 (Singapore Standard Time)",
-      "notes": "asdfsdaf",
+      "id": "1766288185675",
+      "cityName": "Madrid",
+      "country": "Spain",
+      "emoji": "🇪🇸",
+      "date": "Sun Dec 21 2025 11:36:24 GMT+0800 (Singapore Standard Time)",
+      "notes": "sadsad",
       "position": {
-        "lat": 32.17775810644278,
-        "lng": 0.6591796875000001
+        "lat": 40.329795743702064,
+        "lng": -3.6694335937500004
       }
     },
     {
-      "id": "1766234161969",
-      "cityName": "Vang",
-      "country": "Norway",
-      "emoji": "🇳🇴",
-      "date": "Sat Dec 20 2025 20:36:00 GMT+0800 (Singapore Standard Time)",
-      "notes": "",
+      "id": "1766288192791",
+      "cityName": "Moscow",
+      "country": "Russian Federation (the)",
+      "emoji": "🇷🇺",
+      "date": "Sun Dec 21 2025 11:36:30 GMT+0800 (Singapore Standard Time)",
+      "notes": "asdas",
       "position": {
-        "lat": 61.13262899079795,
-        "lng": 8.349609375000002
+        "lat": 55.665193184436035,
+        "lng": 37.52929687500001
       }
     },
     {
-      "id": "1766235842096",
-      "cityName": "Koronadal",
-      "country": "Philippines (the)",
-      "emoji": "🇵🇭",
-      "date": "Sat Dec 20 2025 21:03:59 GMT+0800 (Singapore Standard Time)",
-      "notes": "",
+      "id": "1766290538839",
+      "cityName": "Lerma",
+      "country": "Spain",
+      "emoji": "🇪🇸",
+      "date": "Sun Dec 21 2025 12:15:32 GMT+0800 (Singapore Standard Time)",
+      "notes": "asd",
       "position": {
-        "lat": 6.500453366253238,
-        "lng": 124.84262466430665
+        "lat": 42.03458954802701,
+        "lng": -3.7353515625000004
       }
     }
   ]

@@ -33,12 +33,10 @@ function AuthProvider({ children }: { children: React.ReactNode }) {
     reducer,
     initialState
   );
-  const navigate = useNavigate();
 
   function login(email: string, password: string) {
     if (email === FAKE_USER.email && password === FAKE_USER.password) {
       dispatch({ type: "login", payload: FAKE_USER });
-      navigate("/app/cities");
     }
   }
 
